@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { VIEWS } from "@/components/days/registry";
+import { FlapText } from "@/components/FlapText";
 import { days, getDay, pad2, REPO } from "@/lib/data";
 import { highlightPython } from "@/lib/highlight";
 
@@ -61,10 +62,12 @@ async function Day({ params }: { params: PageProps<"/day/[day]">["params"] }) {
         <h1 className="display text-[clamp(2.75rem,9vw,6.5rem)] text-snow">{data.title}</h1>
         <p className="max-w-[68ch] text-base text-frost sm:text-lg">{data.notes}</p>
         <dl className="flex flex-wrap gap-x-14 gap-y-6">
-          {data.parts.map((p) => (
+          {data.parts.map((p, i) => (
             <div key={p.part} className="grid gap-1">
               <dt className="text-frost">Part {p.part}</dt>
-              <dd className="display text-4xl tabular-nums text-lamp sm:text-5xl">{p.answer}</dd>
+              <dd className="display text-4xl tabular-nums text-lamp sm:text-5xl">
+                <FlapText text={p.answer} delay={i * 240} />
+              </dd>
               <dd className="text-sm text-frost">ran in {p.ms < 1 ? p.ms.toFixed(2) : p.ms.toFixed(1)} ms</dd>
             </div>
           ))}

@@ -29,6 +29,7 @@
 
 :root {
   color-scheme: dark;
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
 }
 
 html {
@@ -74,6 +75,51 @@ a {
   white-space: pre;
   font-variant-ligatures: none;
   font-feature-settings: "calt" 0, "liga" 0;
+}
+
+/*
+ * A picture inside an .ascii element: grid lines, then sprites placed by cell (1ch wide,
+ * 1lh tall) so they can sit between cells. Each sprite covers what is under it with the
+ * stage colour; anything past the picture's edge is clipped.
+ */
+.ascii-picture {
+  position: relative;
+  display: block;
+  width: max-content;
+  min-width: 100%;
+  overflow: hidden;
+}
+
+.sprite {
+  position: absolute;
+  top: 0;
+  left: 0;
+  translate: calc(var(--x) * 1ch) calc(var(--y) * 1lh);
+}
+
+.sprite[data-cover] {
+  background: var(--stage, transparent);
+}
+
+/*
+ * Entrances held back by <Reveal> until scrolled into view: bars sweep in row by row
+ * (--i is the row), their numbers follow, and heat map cells bloom out after --d.
+ */
+.grow {
+  display: inline-block;
+  transition: clip-path 900ms var(--ease-out-quart) calc(var(--i, 0) * 60ms);
+}
+.appear {
+  transition: opacity 500ms ease-out calc(var(--i, 0) * 60ms + 450ms);
+}
+.bloom {
+  transition: opacity 700ms ease-out var(--d, 0ms);
+}
+[data-reveal="waiting"] .grow {
+  clip-path: inset(0 100% 0 0);
+}
+[data-reveal="waiting"] :is(.appear, .bloom) {
+  opacity: 0;
 }
 
 .t-lamp { color: var(--color-lamp); }

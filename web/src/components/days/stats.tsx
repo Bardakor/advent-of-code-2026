@@ -1,4 +1,6 @@
+import type { CSSProperties } from "react";
 import { Bars, Fact } from "@/components/ascii/Bars";
+import { Reveal } from "@/components/Reveal";
 import type { Tone } from "@/lib/canvas";
 
 const n = (x: number) => x.toLocaleString("en-US");
@@ -82,6 +84,7 @@ const SHADES = " ·░▒▓█";
 
 export function Day3Stats({ s }: { s: Day3Stats }) {
   const max = Math.max(...s.heat.flat());
+  const centre = (s.heat.length - 1) / 2;
   const common = [...s.bySide2].sort((a, b) => b[1] - a[1]).slice(0, 10).sort((a, b) => a[0] - b[0]);
   return (
     <>
@@ -92,12 +95,28 @@ export function Day3Stats({ s }: { s: Day3Stats }) {
         <Fact label="All squares" value={n(s.squares)} />
       </dl>
       <div className="grid gap-8 md:grid-cols-2">
-        <figure className="grid gap-2">
-          <figcaption className="text-frost">Where the squares are centred</figcaption>
-          <pre className="ascii t-lamp text-[12px] leading-[1] sm:text-[13px]" aria-label="Heat map of square centres across the map">
-            {s.heat.map((row) => row.map((v) => SHADES[Math.ceil((v / max) * (SHADES.length - 1))].repeat(2)).join("")).join("\n")}
-          </pre>
-        </figure>
+        <Reveal>
+          <figure className="grid gap-2">
+            <figcaption className="text-frost">Where the squares are centred</figcaption>
+            <pre className="ascii t-lamp text-[12px] leading-[1] sm:text-[13px]" aria-label="Heat map of square centres across the map">
+              {s.heat.map((row, y) => (
+                <span key={y}>
+                  {row.map((v, x) =>
+                    // Cells bloom outwards from the middle of the map.
+                    v ? (
+                      <span key={x} className="bloom" style={{ "--d": `${Math.hypot(x - centre, y - centre) * 30}ms` } as CSSProperties}>
+                        {SHADES[Math.ceil((v / max) * (SHADES.length - 1))].repeat(2)}
+                      </span>
+                    ) : (
+                      "  "
+                    ),
+                  )}
+                  {"\n"}
+                </span>
+              ))}
+            </pre>
+          </figure>
+        </Reveal>
         <Bars
           title="Most frequent side lengths"
           rows={common.map(([side2, count]) => ({
