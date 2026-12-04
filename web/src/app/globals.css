@@ -1,0 +1,109 @@
+@import "tailwindcss";
+
+/*
+ * Night train palette: winter navy, frost and snow for text, a sodium lamp for whatever
+ * the reader should look at, and two signal colours for right and wrong. The six waypoint
+ * colours come from the puzzles themselves (r o y g b v).
+ */
+@theme {
+  --color-night: #0e2033;
+  --color-night-2: #13293f;
+  --color-rail: #2a4862;
+  --color-frost: #8fb3cf;
+  --color-mute: #6d8da8; /* quietest text that still reads: 4.7:1 on night */
+  --color-snow: #eaf2f8;
+  --color-lamp: #ffb547;
+  --color-signal: #ff6b5b;
+  --color-pine: #5fd39b;
+
+  --color-w-r: #ff6262;
+  --color-w-o: #ff9d42;
+  --color-w-y: #ffdc55;
+  --color-w-g: #5fd39b;
+  --color-w-b: #58adff;
+  --color-w-v: #bb92ff;
+
+  --font-mono: var(--font-mono-face), ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --font-display: var(--font-doto), var(--font-mono-face), monospace;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  background: var(--color-night);
+  color: var(--color-snow);
+  font-family: var(--font-mono);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+::selection {
+  background: var(--color-lamp);
+  color: var(--color-night);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-lamp);
+  outline-offset: 3px;
+}
+
+a {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+/* Dot-matrix display type. ROND rounds the dots; heavier weights fill them in. */
+.display {
+  font-family: var(--font-display);
+  font-variation-settings: "ROND" 100;
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: 0.01em;
+}
+
+/* ASCII stages: fixed rhythm so box and block characters line up. */
+.ascii {
+  font-family: var(--font-mono);
+  line-height: 1.2;
+  white-space: pre;
+  font-variant-ligatures: none;
+  font-feature-settings: "calt" 0, "liga" 0;
+}
+
+.t-lamp { color: var(--color-lamp); }
+.t-signal { color: var(--color-signal); }
+.t-pine { color: var(--color-pine); }
+.t-frost { color: var(--color-frost); }
+.t-dim { color: var(--color-mute); }
+.t-faint { color: var(--color-rail); }
+.t-snow { color: var(--color-snow); }
+.t-r { color: var(--color-w-r); }
+.t-o { color: var(--color-w-o); }
+.t-y { color: var(--color-w-y); }
+.t-g { color: var(--color-w-g); }
+.t-b { color: var(--color-w-b); }
+.t-v { color: var(--color-w-v); }
+
+/* Highlighted Python from Shiki. */
+.code pre {
+  background: transparent !important;
+  padding: 1.25rem 0;
+  font-size: 0.8125rem;
+  line-height: 1.65;
+  overflow-x: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

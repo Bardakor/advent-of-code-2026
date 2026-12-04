@@ -1,0 +1,19 @@
+[project]
+name = "aoc2026"
+version = "0.1.0"
+description = "Advent of Code 2026 solutions in Python, visualized in a Next.js site"
+requires-python = ">=3.12"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "pytest",
+    "ruff",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100

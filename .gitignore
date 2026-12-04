@@ -1,0 +1,22 @@
+# Advent of Code asks that puzzle inputs and puzzle text are not redistributed.
+inputs/*
+!inputs/.gitkeep
+puzzles/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# OS
+.DS_Store
+
+# Local tooling
+.claude/
